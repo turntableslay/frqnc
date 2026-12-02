@@ -781,6 +781,46 @@ html:not(.js) .signal-wave > i { scale: 1 1; }
   .js .intro { display: none; }
 }
 
+
+/* ---------- Hero H1 (small, visible label) ---------- */
+h1.hero-meta { margin: 0; font-family: var(--sans); font-weight: 500; line-height: 1.75; padding-bottom: 6px; }
+
+/* =========================================================
+   FAQ
+   ========================================================= */
+.faq {
+  background:
+    radial-gradient(50% 60% at 100% 100%, rgba(154,168,107,.1), transparent 70%),
+    var(--espresso-2);
+  border-top: 1px solid var(--cream-faint);
+}
+.faq-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(40px, 7vw, 110px); align-items: start; }
+.faq-head .lede { margin-top: 24px; }
+.faq-list { border-top: 1px solid var(--cream-faint); }
+.faq-item { border-bottom: 1px solid var(--cream-faint); }
+.faq-item summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 24px 0;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item h3 {
+  margin: 0; font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: clamp(22px, 2.2vw, 28px); line-height: 1.25; color: var(--cream);
+  transition: color .3s;
+}
+.faq-item summary:hover h3, .faq-item[open] h3 { color: var(--amber-hot); }
+.faq-icon { position: relative; flex: none; width: 18px; height: 18px; }
+.faq-icon::before, .faq-icon::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; margin-top: -.75px;
+  background: var(--amber); transition: transform .4s var(--ease);
+}
+.faq-icon::after { transform: rotate(90deg); }
+.faq-item[open] .faq-icon::after { transform: rotate(0); }
+.faq-item p { margin: -6px 0 26px; max-width: 62ch; color: var(--cream-dim); font-size: 17px; }
+
+.footer-address { font-style: normal; font-size: 13px; letter-spacing: .08em; color: var(--cream-dim); margin-bottom: 8px; }
+
 /* =========================================================
    RESPONSIVE
    ========================================================= */
@@ -807,7 +847,7 @@ html:not(.js) .signal-wave > i { scale: 1 1; }
 
   .pillars { grid-template-columns: 1fr; border-top: 0; }
   .pillar, .pillar + .pillar { padding: 28px 0; border-left: 0; border-top: 1px solid var(--cream-faint); }
-  .happy-grid, .private-grid, .visit-grid { grid-template-columns: 1fr; }
+  .happy-grid, .private-grid, .visit-grid, .faq-grid { grid-template-columns: 1fr; }
   .happy-media { max-width: 520px; }
   .private-media { order: 2; aspect-ratio: 4 / 3; }
 

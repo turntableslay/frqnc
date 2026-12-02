@@ -34,3 +34,12 @@ The 9-bar waveform from the logo is built in `script.js` (`WAVE_SHAPE`) and styl
 - Signal dividers: a line with a waveform burst, drawn in as you scroll.
 - Buttons: a small waveform tunes in on hover.
 - Also used in the marquee, the "Coming soon" tags, the scroll cue and the mobile menu.
+
+## SEO and AI answer engines
+- **Site address:** the canonical link, social tags, structured data, `robots.txt`, `sitemap.xml` and `llms.txt` use `https://frqnc.pages.dev`. If the site gets its own domain, or Cloudflare gives it a different address, find and replace that address in those four files.
+- **Structured data** (JSON-LD in the `<head>` of `index.html`): the venue (BarOrPub with Dallas, TX), the website and page, the hero video, and the FAQ. When you have the real details, add `streetAddress`, `postalCode`, `telephone`, `openingHoursSpecification`, `sameAs` (Instagram/TikTok URLs) and `menu` to the venue entry.
+- **FAQ:** the visible FAQ and the FAQPage data must say the same thing. Edit both together, for example when hours or the address are posted.
+- **`llms.txt`:** a plain-text summary for AI assistants. Update its "Key facts" when details change.
+- **`robots.txt`:** search engines and AI crawlers (GPTBot, ClaudeBot, PerplexityBot and others) are all allowed.
+- **Events:** once real events are posted, add an `Event` entry for each one (name, startDate, location, image, offers URL) so they can show up in search results.
+- **After launch:** add the site to Google Search Console and Bing Webmaster Tools, submit `sitemap.xml`, and set up a Google Business Profile that uses the same name, address and hours.

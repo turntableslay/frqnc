@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://frqnc.pages.dev/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <image:image><image:loc>https://frqnc.pages.dev/assets/img/og-image.jpg</image:loc></image:image>
+    <image:image><image:loc>https://frqnc.pages.dev/assets/img/main-room.webp</image:loc></image:image>
+    <image:image><image:loc>https://frqnc.pages.dev/assets/img/patio-lounge.webp</image:loc></image:image>
+    <image:image><image:loc>https://frqnc.pages.dev/assets/img/bar-lounge.webp</image:loc></image:image>
+    <image:image><image:loc>https://frqnc.pages.dev/assets/img/lounge-dj-booth.webp</image:loc></image:image>
+    <image:image><image:loc>https://frqnc.pages.dev/assets/img/frqnc-sign.webp</image:loc></image:image>
+    <image:image><image:loc>https://frqnc.pages.dev/assets/img/happy-hour-old-fashioned.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://frqnc.pages.dev/assets/img/hero-poster.jpg</video:thumbnail_loc>
+      <video:title>FRQNC: Cocktails, Music, Social</video:title>
+      <video:description>A short look at FRQNC, a cocktail and music lounge in Dallas, Texas.</video:description>
+      <video:content_loc>https://frqnc.pages.dev/assets/video/frqnc-hero.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+    </video:video>
+  </url>
+</urlset>

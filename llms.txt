@@ -1,0 +1,22 @@
+# FRQNC
+
+> FRQNC is a social lounge in Dallas, Texas, built around cocktails, music and connection. It's designed for afternoons that turn into evenings and evenings that turn into unforgettable nights, with an atmosphere that changes with the energy of the room. Tagline: Cocktails | Music | Social.
+
+## Key facts
+- Name: FRQNC
+- Type: cocktail and music lounge (bar / social lounge)
+- Location: Dallas, Texas, USA (full street address coming soon)
+- Hours: coming soon
+- Reservations: yes, through the "Reserve your table" button on the website (online booking opens soon)
+- Private events: birthdays, celebrations, corporate gatherings and private parties, booked through the event request form on the website
+- Happy hour: yes, with days, times and specials to be announced
+- Food and drink: crafted cocktails and shareable plates; menus will be posted on the website
+
+## Pages
+- [Home](https://frqnc.pages.dev/): overview, menus, happy hour, upcoming events, reservations, private events, hours and FAQ
+- [Menu](https://frqnc.pages.dev/#menu): drink and food menus
+- [Upcoming events](https://frqnc.pages.dev/#events)
+- [Reservations](https://frqnc.pages.dev/#reserve)
+- [Private events](https://frqnc.pages.dev/#private-events)
+- [Hours and location](https://frqnc.pages.dev/#visit)
+- [FAQ](https://frqnc.pages.dev/#faq)
