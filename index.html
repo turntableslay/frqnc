@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FRQNC | Cocktails · Music · Social | Dallas</title>
+  <meta name="description" content="FRQNC is a Dallas social lounge built around music, connection and atmosphere. Afternoons that turn into evenings, and evenings that turn into unforgettable nights.">
+  <meta name="theme-color" content="#140c07">
+  <meta property="og:title" content="FRQNC | Cocktails · Music · Social">
+  <meta property="og:description" content="A Dallas social lounge built around music, connection and atmosphere.">
+  <meta property="og:image" content="assets/img/hero-poster.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23140c07'/%3E%3Cg fill='%23e9a54b'%3E%3Crect x='9' y='29' width='3' height='6' rx='1.5'/%3E%3Crect x='15' y='24' width='3' height='16' rx='1.5'/%3E%3Crect x='21' y='18' width='3' height='28' rx='1.5'/%3E%3Crect x='27' y='26' width='3' height='12' rx='1.5'/%3E%3Crect x='33' y='9' width='3' height='46' rx='1.5'/%3E%3Crect x='39' y='26' width='3' height='12' rx='1.5'/%3E%3Crect x='45' y='18' width='3' height='28' rx='1.5'/%3E%3Crect x='51' y='24' width='3' height='16' rx='1.5'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jost-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ HEADER / NAV ============ -->
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#top" aria-label="FRQNC home">
+      <svg class="brand-wave" viewBox="0 0 64 40" aria-hidden="true"><g fill="currentColor"><rect x="2" y="17" width="3" height="6" rx="1.5"/><rect x="9" y="12" width="3" height="16" rx="1.5"/><rect x="16" y="6" width="3" height="28" rx="1.5"/><rect x="23" y="14" width="3" height="12" rx="1.5"/><rect x="30" y="0" width="3" height="40" rx="1.5"/><rect x="37" y="14" width="3" height="12" rx="1.5"/><rect x="44" y="6" width="3" height="28" rx="1.5"/><rect x="51" y="12" width="3" height="16" rx="1.5"/><rect x="58" y="17" width="3" height="6" rx="1.5"/></g></svg>
+      <span class="brand-word">FRQNC</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#happy-hour">Happy Hour</a>
+      <a href="#events">Events</a>
+      <a href="#reserve">Reserve</a>
+      <a href="#private-events">Private Events</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#visit">Visit</a>
+    </nav>
+
+    <a class="header-cta" href="#" data-link="resy">Reserve</a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <nav aria-label="Mobile">
+      <a href="#menu">Menu</a>
+      <a href="#happy-hour">Happy Hour</a>
+      <a href="#events">Events</a>
+      <a href="#reserve">Reserve</a>
+      <a href="#private-events">Private Events</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="btn btn-solid" href="#" data-link="resy">Reserve your table</a>
+  </div>
+
+  <main>
+
+    <!-- ============ HERO (video) ============ -->
+    <section class="hero" id="top" aria-label="FRQNC">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="hero-media">
+        <video id="heroVideo" class="hero-video" autoplay muted loop playsinline preload="auto"
+               poster="assets/img/hero-poster.jpg"
+               data-src-large="assets/video/frqnc-hero.mp4"
+               data-src-small="assets/video/frqnc-hero-720.mp4">
+        </video>
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <h1 class="sr-only">FRQNC: Cocktails, Music, Social. A social lounge in Dallas, Texas.</h1>
+
+      <div class="hero-bottom">
+        <div class="hero-ctas">
+          <a class="btn btn-solid" href="#" data-link="resy">Reserve your table</a>
+          <a class="btn btn-ghost" href="#private-events">Book an event</a>
+        </div>
+      </div>
+
+      <span class="hero-meta hero-meta-left">Dallas, Texas</span>
+      <button class="sound-toggle" id="soundToggle" aria-pressed="false" aria-label="Turn sound on">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sound-label">Sound off</span>
+      </button>
+    </section>
+
+    <!-- ============ CONCEPT ============ -->
+    <section class="concept section" id="concept">
+      <div class="wrap">
+        <p class="eyebrow reveal">The Concept</p>
+        <h2 class="display concept-title reveal">
+          Afternoons that turn into evenings.
+          <span class="amber">Evenings that turn into unforgettable nights.</span>
+        </h2>
+        <div class="concept-body">
+          <p class="lede reveal">FRQNC is a social lounge built around music, connection and atmosphere. It isn't another Dallas bar or restaurant. It's a room that brings people together through shared experiences, with an energy that shifts as the night goes on.</p>
+        </div>
+        <div class="pillars">
+          <article class="pillar reveal">
+            <span class="pillar-num">01</span>
+            <h3>Cocktails</h3>
+            <p>A bar made for lingering, from the first golden-hour pour to last call.</p>
+          </article>
+          <article class="pillar reveal">
+            <span class="pillar-num">02</span>
+            <h3>Music</h3>
+            <p>Sound sets the pace. The room rises from easy afternoons to late-night sets.</p>
+          </article>
+          <article class="pillar reveal">
+            <span class="pillar-num">03</span>
+            <h3>Social</h3>
+            <p>Curved lounges, warm light and greenery. Built for gathering, made for staying.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee band -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Cocktails</span><i></i><span>Music</span><i></i><span>Social</span><i></i>
+        <span>Cocktails</span><i></i><span>Music</span><i></i><span>Social</span><i></i>
+        <span>Cocktails</span><i></i><span>Music</span><i></i><span>Social</span><i></i>
+        <span>Cocktails</span><i></i><span>Music</span><i></i><span>Social</span><i></i>
+      </div>
+    </div>
+
+    <!-- ============ GALLERY ============ -->
+    <!-- AI placeholder images: swap the files in assets/img when the real shoot is ready -->
+    <section class="gallery section" id="gallery">
+      <div class="wrap section-head">
+        <p class="eyebrow reveal">The Space</p>
+        <h2 class="display reveal">Gallery</h2>
+      </div>
+      <div class="gallery-rail-wrap">
+        <button class="rail-btn rail-prev" data-rail="prev" aria-label="Previous photo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        <div class="gallery-rail" id="galleryRail" tabindex="0" aria-label="Venue, food and drink photos">
+          <figure class="g-item"><button class="g-open" data-full="assets/img/main-room.webp"><img src="assets/img/main-room.webp" alt="The FRQNC main room with curved cream lounges, olive tree and lit FRQNC sign" loading="lazy"></button></figure>
+          <figure class="g-item"><button class="g-open" data-full="assets/img/happy-hour-old-fashioned.webp"><img src="assets/img/happy-hour-old-fashioned.webp" alt="An old fashioned with an orange twist on a green marble bar" loading="lazy"></button></figure>
+          <figure class="g-item"><button class="g-open" data-full="assets/img/lounge-dj-booth.webp"><img src="assets/img/lounge-dj-booth.webp" alt="Lounge seating in front of the wood-slat DJ booth" loading="lazy"></button></figure>
+          <figure class="g-item g-wide"><button class="g-open" data-full="assets/img/patio-lounge.webp"><img src="assets/img/patio-lounge.webp" alt="Covered patio with lounge sofas, plants and warm lighting" loading="lazy"></button></figure>
+          <figure class="g-item"><button class="g-open" data-full="assets/img/bar-lounge.webp"><img src="assets/img/bar-lounge.webp" alt="The bar with green velvet stools and window high-tops" loading="lazy"></button></figure>
+          <figure class="g-item g-wide"><button class="g-open" data-full="assets/img/frqnc-sign.webp"><img src="assets/img/frqnc-sign.webp" alt="Backlit FRQNC sign on the wood-slat wall" loading="lazy"></button></figure>
+        </div>
+        <button class="rail-btn rail-next" data-rail="next" aria-label="Next photo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ MENU ============ -->
+    <section class="menu section" id="menu">
+      <div class="wrap center">
+        <p class="eyebrow reveal">Eat &amp; Drink</p>
+        <h2 class="display reveal">Menu</h2>
+        <p class="lede reveal">Crafted cocktails and shareable plates, made for the hours in between.</p>
+        <div class="menu-buttons reveal">
+          <button class="menu-btn" data-menu="drinks">
+            <span class="menu-btn-label">Drink Menu</span>
+            <span class="menu-btn-sub">View the full drink list</span>
+            <span class="menu-btn-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="menu-btn" data-menu="food">
+            <span class="menu-btn-label">Food Menu</span>
+            <span class="menu-btn-sub">View the full food list</span>
+            <span class="menu-btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HAPPY HOUR ============ -->
+    <section class="happy section" id="happy-hour">
+      <div class="wrap happy-grid">
+        <div class="happy-media reveal">
+          <img src="assets/img/happy-hour-old-fashioned.webp" alt="An old fashioned with a large ice cube and orange twist" loading="lazy">
+        </div>
+        <div class="happy-copy">
+          <p class="eyebrow reveal">Golden Hour</p>
+          <h2 class="display reveal">Happy<br>Hour</h2>
+          <p class="coming reveal"><span class="dot"></span>Coming soon</p>
+          <p class="lede reveal">Our happy hour is on its way. Days, times and specials will be announced soon.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ UPCOMING EVENTS ============ -->
+    <!-- To add an event: copy one <a class="flyer"> block, swap the image (3:4 works best), alt text and link -->
+    <section class="events section" id="events">
+      <div class="events-glow" aria-hidden="true"></div>
+      <div class="wrap section-head center">
+        <p class="eyebrow reveal">On the Calendar</p>
+        <h2 class="display reveal">Upcoming Events</h2>
+      </div>
+      <div class="flyers" id="flyers">
+        <a class="flyer reveal" href="#" data-link="events">
+          <img src="assets/img/flyer-lounge-template.webp" alt="Event flyer placeholder: FRQNC lounge night" loading="lazy">
+        </a>
+        <a class="flyer reveal" href="#" data-link="events">
+          <img src="assets/img/flyer-neon-template.webp" alt="Event flyer placeholder: FRQNC waveform night" loading="lazy">
+        </a>
+        <a class="flyer reveal" href="#" data-link="events">
+          <img src="assets/img/flyer-lounge-template.webp" alt="Event flyer placeholder: FRQNC lounge night" loading="lazy">
+        </a>
+        <a class="flyer reveal" href="#" data-link="events">
+          <img src="assets/img/flyer-neon-template.webp" alt="Event flyer placeholder: FRQNC waveform night" loading="lazy">
+        </a>
+      </div>
+      <div class="center reveal">
+        <a class="btn btn-outline" href="#" data-link="events">See all events</a>
+      </div>
+    </section>
+
+    <!-- ============ RESERVATIONS ============ -->
+    <section class="reserve" id="reserve">
+      <div class="reserve-bg" aria-hidden="true"></div>
+      <div class="reserve-inner">
+        <p class="eyebrow reveal">Reservations</p>
+        <h2 class="display reserve-title reveal">Your Evening Awaits</h2>
+        <p class="reserve-sub reveal">Some nights deserve to be extraordinary</p>
+        <a class="btn btn-solid btn-lg reveal" href="#" data-link="resy">Reserve your table</a>
+      </div>
+    </section>
+
+    <!-- ============ PRIVATE EVENTS (Tripleseat) ============ -->
+    <section class="private section" id="private-events">
+      <div class="wrap private-grid">
+        <div class="private-media reveal">
+          <img src="assets/img/lounge-dj-booth.webp" alt="Lounge seating and DJ booth ready for a private event" loading="lazy">
+        </div>
+        <div class="private-copy">
+          <p class="eyebrow reveal">Private Events</p>
+          <h2 class="display reveal">Host it at FRQNC</h2>
+          <p class="lede reveal">Birthdays, celebrations, corporate gatherings and private parties. Tell us what you're planning and our events team will follow up with availability and options.</p>
+          <ol class="steps">
+            <li class="reveal"><span>01</span><div><h3>Send your request</h3><p>Share your date, guest count and the kind of event you have in mind.</p></div></li>
+            <li class="reveal"><span>02</span><div><h3>We'll reach out</h3><p>Our team follows up to walk through spaces, menus and the details.</p></div></li>
+            <li class="reveal"><span>03</span><div><h3>Lock it in</h3><p>Confirm your date and we'll take care of the rest.</p></div></li>
+          </ol>
+          <a class="btn btn-solid btn-lg reveal" href="#" data-link="tripleseat" target="_blank" rel="noopener">Event Request</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VISIT: HOURS & ADDRESS ============ -->
+    <section class="visit section" id="visit">
+      <div class="wrap visit-grid">
+        <div class="visit-head">
+          <p class="eyebrow reveal">Find Us</p>
+          <h2 class="display reveal">Visit</h2>
+          <div class="address reveal">
+            <h3>Address</h3>
+            <p>Dallas, Texas</p>
+            <p class="muted">Full address coming soon</p>
+          </div>
+        </div>
+        <div class="hours reveal">
+          <h3>Hours</h3>
+          <ul class="hours-list">
+            <li><span>Monday</span><span class="soon">Coming soon</span></li>
+            <li><span>Tuesday</span><span class="soon">Coming soon</span></li>
+            <li><span>Wednesday</span><span class="soon">Coming soon</span></li>
+            <li><span>Thursday</span><span class="soon">Coming soon</span></li>
+            <li><span>Friday</span><span class="soon">Coming soon</span></li>
+            <li><span>Saturday</span><span class="soon">Coming soon</span></li>
+            <li><span>Sunday</span><span class="soon">Coming soon</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <img class="footer-logo" src="assets/img/frqnc-logo.webp" alt="FRQNC" loading="lazy" width="640" height="368">
+      <p class="footer-tag">Cocktails <i>|</i> Music <i>|</i> Social</p>
+      <div class="socials">
+        <a class="social-btn" href="#" data-link="instagram" target="_blank" rel="noopener" aria-label="FRQNC on Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg>
+          <span>Instagram</span>
+        </a>
+        <a class="social-btn" href="#" data-link="tiktok" target="_blank" rel="noopener" aria-label="FRQNC on TikTok">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          <span>TikTok</span>
+        </a>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#menu">Menu</a><a href="#happy-hour">Happy Hour</a><a href="#events">Events</a><a href="#reserve">Reserve</a><a href="#private-events">Private Events</a><a href="#gallery">Gallery</a><a href="#visit">Visit</a>
+      </nav>
+      <p class="footer-legal">© <span id="year">2026</span> FRQNC · Dallas, Texas</p>
+    </div>
+  </footer>
+
+  <!-- Mobile sticky action bar -->
+  <div class="mobile-bar" id="mobileBar">
+    <button data-menu="drinks">Menu</button>
+    <a href="#" data-link="resy" class="mb-primary">Reserve</a>
+    <a href="#private-events">Events</a>
+  </div>
+
+  <!-- ============ MENU POPUP ============ -->
+  <div class="modal" id="menuModal" role="dialog" aria-modal="true" aria-labelledby="menuModalTitle" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel">
+      <div class="modal-top">
+        <h2 id="menuModalTitle" class="sr-only">Menus</h2>
+        <div class="tabs" role="tablist">
+          <button role="tab" class="tab" data-tab="drinks" aria-selected="true">Drinks</button>
+          <button role="tab" class="tab" data-tab="food" aria-selected="false">Food</button>
+        </div>
+        <button class="modal-close" data-close aria-label="Close menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="menuBody"></div>
+    </div>
+  </div>
+
+  <!-- ============ GALLERY LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button class="lb-close" data-lb="close" aria-label="Close photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+    <button class="lb-nav lb-prev" data-lb="prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    <img id="lbImg" src="" alt="">
+    <button class="lb-nav lb-next" data-lb="next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
