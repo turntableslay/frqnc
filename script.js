@@ -29,6 +29,54 @@ const COMING_SOON = {
 
 document.documentElement.classList.add("js");
 
+/* ---------- Frequency waveform (the logo's 9 bars) ---------- */
+const WAVE_SHAPE = [0.15, 0.4, 0.7, 0.3, 1, 0.3, 0.7, 0.4, 0.15];
+function buildWave(el) {
+  if (el.dataset.built) return;
+  el.innerHTML = WAVE_SHAPE.map((h, i) =>
+    `<i style="--h:${h};--i:${i};--d:${Math.abs(i - 4)}"></i>`).join("");
+  el.dataset.built = "1";
+}
+// a tiny wave inside buttons that tunes in on hover
+document.querySelectorAll(".btn, .header-cta").forEach((b) => {
+  const w = document.createElement("span");
+  w.className = "wave btn-wave";
+  w.setAttribute("data-wave", "");
+  w.setAttribute("aria-hidden", "true");
+  b.prepend(w);
+});
+// a wave above the mobile menu links
+(function () {
+  const nav = document.querySelector(".mobile-nav nav");
+  if (!nav) return;
+  const w = document.createElement("span");
+  w.className = "wave mn-wave";
+  w.setAttribute("data-wave", "");
+  w.setAttribute("aria-hidden", "true");
+  nav.before(w);
+})();
+document.querySelectorAll("[data-wave]").forEach(buildWave);
+document.querySelectorAll(".freq-nav a").forEach((a, i) => {
+  const bar = a.querySelector("i");
+  bar.style.setProperty("--h", WAVE_SHAPE[i]);
+  bar.style.setProperty("--i", i);
+});
+
+/* ---------- Intro ---------- */
+const intro = document.getElementById("intro");
+function endIntro() {
+  if (!intro) return;
+  try { sessionStorage.setItem("frqnc-intro", "1"); } catch (e) {}
+  intro.remove();
+}
+if (intro && getComputedStyle(intro).display !== "none") {
+  intro.addEventListener("animationend", (e) => { if (e.target === intro) endIntro(); });
+  intro.addEventListener("click", endIntro);
+  setTimeout(endIntro, 3600); // safety net
+} else if (intro) {
+  intro.remove();
+}
+
 /* ---------- Toast ---------- */
 const toastEl = document.getElementById("toast");
 let toastTimer;
@@ -69,20 +117,43 @@ function onScroll() {
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-const navLinks = [...document.querySelectorAll(".main-nav a")];
+/* Scroll energy: scroll speed drives the waveform's amplitude */
+const rootStyle = document.documentElement.style;
+let lastY = window.scrollY, energy = 0, energyRaf = null;
+function energyLoop() {
+  const y = window.scrollY;
+  const v = Math.min(Math.abs(y - lastY) / 32, 1);
+  lastY = y;
+  energy = Math.max(v, energy * 0.9);
+  rootStyle.setProperty("--energy", energy.toFixed(3));
+  if (energy > 0.01) energyRaf = requestAnimationFrame(energyLoop);
+  else { rootStyle.setProperty("--energy", "0"); energyRaf = null; }
+}
+window.addEventListener("scroll", () => { if (!energyRaf) energyRaf = requestAnimationFrame(energyLoop); }, { passive: true });
+
+const navLinks = [...document.querySelectorAll(".main-nav a, .freq-nav a")];
+const wideNav = window.matchMedia("(min-width: 1500px)"); // room for labels beside the content
 const sectionObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (!entry.isIntersecting) return;
     const id = entry.target.id;
-    navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
+    navLinks.forEach((a) => {
+      const on = a.getAttribute("href") === "#" + id;
+      // briefly show the section name on the frequency nav when it changes
+      if (on && wideNav.matches && !a.classList.contains("active") && a.closest(".freq-nav")) {
+        a.classList.add("flash");
+        clearTimeout(a._flash);
+        a._flash = setTimeout(() => a.classList.remove("flash"), 1600);
+      }
+      a.classList.toggle("active", on);
+    });
   });
 }, { rootMargin: "-45% 0px -50% 0px" });
 navLinks.forEach((a) => {
   const sec = document.querySelector(a.getAttribute("href"));
   if (sec) sectionObserver.observe(sec);
 });
-// No link is highlighted while the hero or concept is in view
-["top", "concept"].forEach((id) => sectionObserver.observe(document.getElementById(id)));
+// The hero and concept have no top-nav link, so the top nav clears there (the frequency nav lights Home and Concept)
 
 /* ---------- Mobile menu ---------- */
 const navToggle = document.getElementById("navToggle");
@@ -99,7 +170,6 @@ mobileNav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () =>
 
 /* ---------- Hero video ---------- */
 const video = document.getElementById("heroVideo");
-const soundBtn = document.getElementById("soundToggle");
 (function loadVideo() {
   const small = window.matchMedia("(max-width: 900px)").matches;
   const src = small ? video.dataset.srcSmall : video.dataset.srcLarge;
@@ -111,15 +181,6 @@ const soundBtn = document.getElementById("soundToggle");
   const p = video.play();
   if (p && p.catch) p.catch(() => {});
 })();
-
-soundBtn.addEventListener("click", () => {
-  const on = video.muted;
-  video.muted = !on;
-  if (on) video.play().catch(() => {});
-  soundBtn.setAttribute("aria-pressed", on);
-  soundBtn.setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on");
-  soundBtn.querySelector(".sound-label").textContent = on ? "Sound on" : "Sound off";
-});
 
 // Pause the video when the hero is off screen (saves battery)
 new IntersectionObserver(([entry]) => {
@@ -211,7 +272,8 @@ lb.addEventListener("touchend", (e) => {
 const modal = document.getElementById("menuModal");
 const menuBody = document.getElementById("menuBody");
 const tabs = [...modal.querySelectorAll(".tab")];
-const WAVE = '<svg viewBox="0 0 64 40" aria-hidden="true"><g fill="currentColor"><rect x="2" y="17" width="3" height="6" rx="1.5"/><rect x="9" y="12" width="3" height="16" rx="1.5"/><rect x="16" y="6" width="3" height="28" rx="1.5"/><rect x="23" y="14" width="3" height="12" rx="1.5"/><rect x="30" y="0" width="3" height="40" rx="1.5"/><rect x="37" y="14" width="3" height="12" rx="1.5"/><rect x="44" y="6" width="3" height="28" rx="1.5"/><rect x="51" y="12" width="3" height="16" rx="1.5"/><rect x="58" y="17" width="3" height="6" rx="1.5"/></g></svg>';
+const WAVE = '<span class="wave" aria-hidden="true">' +
+  WAVE_SHAPE.map((h, i) => `<i style="--h:${h};--i:${i};--d:${Math.abs(i - 4)}"></i>`).join("") + "</span>";
 
 function renderMenu(which) {
   tabs.forEach((t) => t.setAttribute("aria-selected", t.dataset.tab === which));
@@ -227,7 +289,7 @@ function renderMenu(which) {
     menuBody.innerHTML = `<div class="menu-soon">${WAVE}
       <h3>${label} Menu</h3>
       <p>Our ${label.toLowerCase()} menu is being finalized. Check back soon.</p>
-      <span class="coming"><span class="dot"></span>Coming soon</span></div>`;
+      <span class="coming"><span class="wave coming-wave" aria-hidden="true">${WAVE_SHAPE.map((h, i) => `<i style="--h:${h};--i:${i}"></i>`).join("")}</span>Coming soon</span></div>`;
   }
   menuBody.scrollTop = 0;
 }

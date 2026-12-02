@@ -25,3 +25,12 @@ Edit the `#visit` section in `index.html`. Today's day is highlighted automatica
 
 ## Deploy (GitHub + Cloudflare Pages)
 Push these files to the repo root. In Cloudflare Pages, connect the repo with framework preset "None", no build command, and output directory `/`.
+
+## Frequency motion (the logo's waveform)
+The 9-bar waveform from the logo is built in `script.js` (`WAVE_SHAPE`) and styled in the "FREQUENCY" block of `style.css`. Any `<span class="wave" data-wave></span>` becomes an animated waveform.
+- Intro: the bars rise from the center, then the screen lifts away to show the hero. It plays once per visit and is skipped for visitors who turn motion off.
+- Header mark: it breathes when idle and grows with scroll speed.
+- Frequency nav (wide screens): one bar per section on the right edge. The current section glows amber, and hovering a bar shows its name.
+- Signal dividers: a line with a waveform burst, drawn in as you scroll.
+- Buttons: a small waveform tunes in on hover.
+- Also used in the marquee, the "Coming soon" tags, the scroll cue and the mobile menu.
